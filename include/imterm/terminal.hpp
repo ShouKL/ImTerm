@@ -112,6 +112,7 @@ namespace ImTerm {
 		// returns true if the terminal thinks it should still be displayed next frame, false if it thinks it should be hidden
 		// return value is true except if a command required a close, or if the "escape" key was pressed.
 		bool show(const std::vector<config_panels>& panels_order = DEFAULT_ORDER) noexcept;
+    bool& window_open() noexcept { return m_window_open; }
 
 		// returns the command line history
 		const std::vector<std::string>& get_history() const noexcept {
@@ -324,6 +325,7 @@ namespace ImTerm {
 	    }
 
 	private:
+    bool m_window_open = true;
 		explicit terminal(value_type& arg_value, const char * window_name_, int base_width_, int base_height_, std::shared_ptr<TerminalHelper> th, terminal_helper_is_valid&&);
 
 		void try_log(std::string_view str, message::type type);
